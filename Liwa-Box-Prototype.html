@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liwa Box · صندوق ليوا – Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#FBF6EE; --dune:#F1E4CF; --dune2:#E8D6B8;
+  --palm:#2F5D50; --palm-d:#24493F; --gold:#C98A2E; --gold-l:#F3E2C2;
+  --brown:#6B3E26; --terra:#C8643B; --ink:#2B2118; --clay:#7A6A5A;
+  --mint:#E3EFE9; --blush:#F8E3DA; --white:#FFFDF9;
+  --r:18px; --shadow:0 6px 24px rgba(107,62,38,.10); --shadow2:0 14px 36px rgba(107,62,38,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;background:var(--sand);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+html[lang="ar"] body{font-family:"IBM Plex Sans Arabic","Tahoma",system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+h1,h2,h3{line-height:1.2;color:var(--ink)}
+h1{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:700}
+.muted{color:var(--clay)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(251,246,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--dune)}
+.hbar{display:flex;align-items:center;gap:18px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:var(--palm);text-decoration:none;cursor:pointer;white-space:nowrap}
+.logo small{display:block;font-size:.72rem;font-weight:600;color:var(--gold);letter-spacing:.02em}
+nav.top{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+nav.top::-webkit-scrollbar{display:none}
+nav.top a{padding:8px 13px;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--clay);text-decoration:none;white-space:nowrap;cursor:pointer;transition:.2s}
+nav.top a:hover{color:var(--palm);background:var(--dune)}
+nav.top a.active{background:var(--palm);color:#fff}
+.lang{display:flex;background:var(--dune);border-radius:999px;padding:3px;flex-shrink:0}
+.lang button{padding:6px 12px;border-radius:999px;font-weight:700;font-size:.85rem;color:var(--brown);min-height:34px}
+.lang button.on{background:var(--white);box-shadow:0 2px 6px rgba(0,0,0,.08);color:var(--palm)}
+.demo-pill{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--gold-l);color:var(--brown);padding:3px 10px;border-radius:999px}
+html[lang="ar"] .demo-pill{letter-spacing:0}
+
+/* Buttons */
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;font-size:1rem;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--palm);color:#fff;box-shadow:0 6px 18px rgba(47,93,80,.28)}
+.btn-primary:hover{background:var(--palm-d);box-shadow:0 10px 24px rgba(47,93,80,.34)}
+.btn-gold{background:var(--gold);color:#fff;box-shadow:0 6px 18px rgba(201,138,46,.3)}
+.btn-gold:hover{background:#b57a24}
+.btn-ghost{background:var(--white);color:var(--brown);border:1.5px solid var(--dune2)}
+.btn-ghost:hover{border-color:var(--brown)}
+.btn-sm{min-height:42px;padding:0 18px;font-size:.92rem}
+
+/* Views */
+.view{display:none;animation:fade .4s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section.band{padding:64px 0}
+.band.dune{background:var(--dune)}
+.sec-head{max-width:680px;margin-bottom:34px}
+.sec-head p{margin-top:10px;font-size:1.06rem;color:var(--clay)}
+.eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block}
+html[lang="ar"] .eyebrow{letter-spacing:0}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#FBF6EE 0%,#F7E9D2 55%,#F1D9B3 100%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;padding:56px 0 40px}
+.hero p.lead{font-size:1.16rem;color:var(--clay);margin:18px 0 28px;max-width:520px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-art{width:100%;max-width:560px;justify-self:center;filter:drop-shadow(0 20px 30px rgba(107,62,38,.15))}
+.pattern{position:absolute;inset:0;opacity:.045;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 0 44 22 22 44 0 22Z M22 8 36 22 22 36 8 22Z' fill='none' stroke='%236B3E26' stroke-width='2'/%3E%3C/svg%3E")}
+
+/* Cards */
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--white);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);border:1px solid rgba(232,214,184,.6);transition:transform .2s,box-shadow .2s}
+.card.lift:hover{transform:translateY(-4px);box-shadow:var(--shadow2)}
+.step-n{width:44px;height:44px;border-radius:14px;background:var(--mint);color:var(--palm);display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.ico{width:54px;height:54px;border-radius:16px;background:var(--gold-l);display:grid;place-items:center;margin-bottom:16px}
+.card p{color:var(--clay);margin-top:6px}
+
+.stat{text-align:center;padding:26px 18px}
+.stat .num{font-size:2.3rem;font-weight:800;color:var(--palm)}
+.stat .lab{color:var(--clay);font-weight:600;font-size:.95rem}
+
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.feature ul{list-style:none;margin:18px 0 26px;display:grid;gap:10px}
+.feature li{display:flex;gap:10px;align-items:flex-start}
+.feature li::before{content:"";flex-shrink:0;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* Page header */
+.phead{padding:44px 0 10px}
+.phead p{color:var(--clay);font-size:1.06rem;margin-top:8px;max-width:640px}
+
+/* Producer: voice */
+.voice-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start;padding-bottom:60px}
+.mic-card{text-align:center;padding:40px 26px}
+.mic{width:150px;height:150px;border-radius:50%;margin:14px auto 18px;background:radial-gradient(circle at 35% 30%,#3d7566,var(--palm) 60%);display:grid;place-items:center;box-shadow:0 0 0 12px var(--mint),0 18px 40px rgba(47,93,80,.35);transition:transform .2s;position:relative}
+.mic:hover{transform:scale(1.04)}
+.mic.rec{animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 12px var(--mint),0 0 0 12px rgba(200,100,59,.35)}100%{box-shadow:0 0 0 12px var(--mint),0 0 0 44px rgba(200,100,59,0)}}
+.wave{display:flex;gap:5px;justify-content:center;align-items:center;height:56px;margin:8px 0 6px;opacity:.25;transition:opacity .3s}
+.wave.on{opacity:1}
+.wave span{width:6px;border-radius:6px;background:var(--gold);height:10px}
+.wave.on span{animation:wv 0.9s ease-in-out infinite}
+@keyframes wv{0%,100%{height:10px}50%{height:50px}}
+.transcript{min-height:56px;margin-top:10px;padding:12px 16px;border-radius:14px;background:var(--sand);font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl;color:var(--brown);font-weight:600;font-size:1.08rem}
+.state-lab{font-weight:700;color:var(--palm);min-height:24px}
+.listing-card{min-height:420px;position:relative}
+.empty{height:100%;min-height:380px;display:grid;place-items:center;text-align:center;color:var(--clay);border:2px dashed var(--dune2);border-radius:var(--r);padding:30px}
+.shimmer{border-radius:12px;height:18px;margin:12px 0;background:linear-gradient(90deg,var(--dune) 25%,#fbf1e1 50%,var(--dune) 75%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.ai-tag{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--palm);background:var(--mint);padding:5px 12px;border-radius:999px}
+.field{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px;border:1.5px solid transparent;transition:.2s;margin:4px -14px}
+.field:hover{border-color:var(--dune2);background:var(--sand)}
+.field .k{font-size:.75rem;font-weight:700;color:var(--clay);text-transform:uppercase;letter-spacing:.05em;min-width:92px;padding-top:3px}
+html[lang="ar"] .field .k{letter-spacing:0}
+.field .v{flex:1;outline:none;font-weight:600}
+.field .v:focus{color:var(--palm)}
+.field .pen{opacity:.45;flex-shrink:0;padding-top:2px}
+.field:hover .pen{opacity:1}
+.ar{font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl;text-align:right}
+.prod-hero{display:flex;gap:16px;align-items:center;margin:16px 0 8px}
+.prod-thumb{width:88px;height:88px;border-radius:18px;background:var(--gold-l);display:grid;place-items:center;flex-shrink:0}
+
+/* Shop / QR */
+.shop-top{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+.shop-card{display:flex;gap:20px;align-items:center}
+.avatar{width:84px;height:84px;border-radius:24px;background:linear-gradient(135deg,var(--gold),var(--brown));display:grid;place-items:center;flex-shrink:0}
+.qr-box{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.qr{background:#fff;padding:14px;border-radius:16px;border:1px solid var(--dune)}
+.chart{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:10px;border-bottom:2px solid var(--dune)}
+.chart .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.chart .bar{width:100%;max-width:46px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--gold),#b37728);transition:height .8s cubic-bezier(.2,.8,.2,1);height:0}
+.chart .bar.last{background:linear-gradient(180deg,#3d7566,var(--palm))}
+.chart .val{font-size:.8rem;font-weight:700;color:var(--brown)}
+.chart-x{display:flex;gap:14px;margin-top:8px}
+.chart-x span{flex:1;text-align:center;font-size:.8rem;color:var(--clay);font-weight:600}
+.kpi .num{font-size:1.9rem;font-weight:800;color:var(--ink);margin-top:6px}
+.kpi .lab{font-size:.9rem;color:var(--clay);font-weight:600}
+.kpi .up{font-size:.8rem;font-weight:700;color:var(--palm);background:var(--mint);padding:2px 9px;border-radius:999px;display:inline-block;margin-top:8px}
+
+/* Storefront */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tab{padding:10px 18px;border-radius:999px;background:var(--white);border:1.5px solid var(--dune2);font-weight:700;color:var(--brown);min-height:46px}
+.tab.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.store-head{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;margin-bottom:24px}
+.pcard{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.pcard .img{height:150px;display:grid;place-items:center;background:linear-gradient(160deg,var(--gold-l),var(--dune))}
+.pcard .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pcard .meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.price{font-weight:800;font-size:1.2rem;color:var(--brown)}
+.price small{font-size:.75rem;color:var(--clay);font-weight:700}
+.add{width:46px;height:46px;border-radius:50%;background:var(--palm);color:#fff;display:grid;place-items:center;font-size:1.5rem;font-weight:700;transition:.2s}
+.add:hover{background:var(--gold);transform:rotate(90deg)}
+.add.done{background:var(--gold)}
+.chip{font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--palm);align-self:flex-start}
+
+/* City box */
+.cities{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.city{padding:20px;border-radius:var(--r);background:var(--white);border:2px solid var(--dune);text-align:start;transition:.2s;min-height:92px}
+.city:hover{border-color:var(--gold)}
+.city.on{border-color:var(--palm);background:var(--mint)}
+.city b{display:block;font-size:1.1rem}
+.city span{font-size:.88rem;color:var(--clay)}
+.box-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start;padding-bottom:60px}
+.line{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--dune)}
+.line:last-child{border-bottom:none}
+.line .t{flex:1}
+.line .t b{display:block}
+.qty{display:flex;align-items:center;gap:8px;background:var(--sand);border-radius:999px;padding:4px}
+.qty button{width:34px;height:34px;border-radius:50%;background:var(--white);font-weight:800;color:var(--palm)}
+.group-h{font-size:.82rem;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+html[lang="ar"] .group-h{letter-spacing:0}
+.calc{background:linear-gradient(160deg,#fff,var(--gold-l));border:1.5px solid #ebcf9c}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:16px 0}
+.vs .side{background:var(--white);border-radius:14px;padding:16px;text-align:center}
+.vs .side .amt{font-size:1.6rem;font-weight:800}
+.vs .side.bad .amt{color:var(--terra)}
+.vs .side.good .amt{color:var(--palm)}
+.vs .or{font-weight:800;color:var(--clay)}
+.save{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--palm);color:#fff;border-radius:14px;padding:14px;font-weight:800;font-size:1.1rem}
+.sumrow{display:flex;justify-content:space-between;padding:7px 0;color:var(--clay);font-weight:600}
+.sumrow.tot{color:var(--ink);font-size:1.2rem;font-weight:800;border-top:2px solid var(--dune);margin-top:6px;padding-top:12px}
+.cutoff{display:flex;gap:10px;align-items:center;background:var(--blush);color:#8a3a1c;border-radius:12px;padding:12px 14px;font-weight:700;font-size:.92rem;margin-bottom:14px}
+.box-ill{display:grid;place-items:center;margin:6px 0 4px}
+
+/* Adopt */
+.palm-hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:40px 0}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.farm .top{height:170px;border-radius:14px;margin:-6px -6px 14px;background:linear-gradient(170deg,#f6e4c5,#e8cfa2);display:grid;place-items:center;position:relative;overflow:hidden}
+.farm .tag{position:absolute;top:12px;inset-inline-start:12px;background:var(--white);border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:800;color:var(--brown)}
+.farm .row{display:flex;justify-content:space-between;color:var(--clay);font-size:.92rem;padding:5px 0;font-weight:600}
+.farm .row b{color:var(--ink)}
+.bar-left{height:8px;background:var(--dune);border-radius:8px;overflow:hidden;margin:6px 0 16px}
+.bar-left i{display:block;height:100%;background:var(--gold);border-radius:8px}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:10px}
+.timeline::before{content:"";position:absolute;top:38px;left:8%;right:8%;height:4px;background:linear-gradient(90deg,var(--palm),var(--gold));border-radius:4px}
+.tl{text-align:center;position:relative;padding:0 6px}
+.tl .dot{width:78px;height:78px;border-radius:50%;margin:0 auto 12px;background:var(--white);border:4px solid var(--gold);display:grid;place-items:center;position:relative;z-index:1;box-shadow:var(--shadow)}
+.tl.done .dot{border-color:var(--palm)}
+.tl b{display:block;font-size:.98rem}
+.tl span{font-size:.82rem;color:var(--clay);font-weight:600}
+
+/* About */
+.ttable{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.ttable th{background:var(--palm);color:#fff;text-align:start;padding:14px 16px;font-size:.9rem}
+.ttable td{padding:16px;border-bottom:1px solid var(--dune);color:var(--clay);height:54px}
+.ttable tr:last-child td{border-bottom:none}
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center}
+.team{display:flex;gap:16px;align-items:center}
+.team .av{width:64px;height:64px;border-radius:50%;background:var(--palm);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.4rem}
+.src{font-size:.78rem;color:var(--clay);margin-top:16px}
+.src a{color:var(--clay)}
+
+/* Footer */
+footer{background:var(--brown);color:#f4e7d4;padding:44px 0 90px;position:relative;overflow:hidden}
+footer .fgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;position:relative}
+footer a{color:#f4e7d4;text-decoration:none;cursor:pointer;font-weight:600;opacity:.85}
+footer a:hover{opacity:1;color:#fff}
+footer .links{display:flex;flex-wrap:wrap;gap:14px 22px;align-content:start}
+footer .pattern{opacity:.07}
+
+/* Mobile tab bar */
+.tabbar{display:none}
+
+/* Toast & modal */
+.toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-weight:700;display:flex;gap:10px;align-items:center;z-index:200;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:90vw}
+.toast{opacity:0;visibility:hidden}.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast .ck{width:24px;height:24px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex-shrink:0}
+.modal-bg{position:fixed;inset:0;background:rgba(43,33,24,.5);display:none;place-items:center;z-index:150;padding:20px;backdrop-filter:blur(3px)}
+.modal-bg.on{display:grid;animation:fade .25s}
+.modal{background:var(--white);border-radius:24px;max-width:560px;width:100%;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.3);max-height:90vh;overflow:auto;position:relative}
+.modal .x{position:absolute;top:14px;inset-inline-end:14px;width:40px;height:40px;border-radius:50%;background:var(--sand);font-size:1.3rem;color:var(--brown)}
+.poster{border:2px solid var(--dune2);border-radius:16px;padding:28px;text-align:center;background:linear-gradient(180deg,#fff,var(--sand));aspect-ratio:1/1.35;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.opt{display:flex;gap:14px;align-items:center;padding:16px;border-radius:14px;border:2px solid var(--dune);margin:10px 0;cursor:pointer;transition:.2s;text-align:start;width:100%}
+.opt.on{border-color:var(--palm);background:var(--mint)}
+.cert{text-align:center;padding:10px}
+.cert .seal{width:90px;height:90px;margin:0 auto 14px;border-radius:50%;background:var(--gold-l);display:grid;place-items:center;border:3px dashed var(--gold)}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero-grid,.feature,.voice-wrap,.shop-top,.box-grid,.palm-hero{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:1fr 1fr}
+  .steps4{grid-template-columns:repeat(2,1fr)}
+  nav.top{display:none}
+  .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--dune);z-index:60;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(107,62,38,.08)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:700;color:var(--clay);padding:6px 4px;min-width:56px;cursor:pointer;border-radius:12px}
+  .tabbar a.active{color:var(--palm);background:var(--mint)}
+  .lang{margin-inline-start:auto}
+  .timeline{grid-template-columns:1fr;gap:18px}
+  .timeline::before{display:none}
+  .tl{display:flex;gap:14px;text-align:start;align-items:center}
+  .tl .dot{margin:0;width:64px;height:64px;flex-shrink:0}
+  footer{padding-bottom:110px}
+  .store-head{grid-template-columns:auto 1fr}
+  .store-head .follow{grid-column:1/-1}
+}
+@media (max-width:600px){
+  .g3,.g2,.g4,.cities{grid-template-columns:1fr}
+  .steps4{grid-template-columns:1fr}
+  section.band{padding:46px 0}
+  .flow{grid-template-columns:1fr}
+  .flow .arrow{transform:rotate(90deg)}
+  .vs{grid-template-columns:1fr}
+  .logo small{display:none}
+  .hbar{gap:10px}
+}
+@media print{
+  body *{visibility:hidden}
+  #posterPrint, #posterPrint *{visibility:visible}
+  #posterPrint{position:fixed;inset:0;margin:auto;width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- Reusable SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-palm" viewBox="0 0 64 64"><path d="M31 62c1-12 1-26-1-38" stroke="#6B3E26" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 24c-6-8-16-10-24-6 8 0 14 3 18 8M30 24c-2-9-10-15-19-15 7 3 12 8 14 15M30 24c4-9 13-13 22-11-8 2-14 7-16 13M30 24c8-5 18-4 25 2-8-2-16 0-20 4M30 24c2-8 0-16-5-21 6 6 8 13 7 21" stroke="#2F5D50" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="27" cy="29" r="2.6" fill="#C98A2E"/><circle cx="32" cy="30" r="2.6" fill="#C98A2E"/><circle cx="29.5" cy="33.5" r="2.6" fill="#C98A2E"/></symbol>
+    <symbol id="i-honey" viewBox="0 0 64 64"><rect x="16" y="20" width="32" height="38" rx="9" fill="#C98A2E"/><rect x="16" y="32" width="32" height="14" fill="#E3A94B"/><rect x="20" y="10" width="24" height="10" rx="3" fill="#6B3E26"/><path d="M28 36l4-2.5 4 2.5v5l-4 2.5-4-2.5z" fill="#FBF6EE" opacity=".85"/></symbol>
+    <symbol id="i-dates" viewBox="0 0 64 64"><ellipse cx="22" cy="40" rx="8" ry="12" transform="rotate(-25 22 40)" fill="#6B3E26"/><ellipse cx="36" cy="36" rx="8" ry="12" fill="#8A4F2F"/><ellipse cx="48" cy="42" rx="8" ry="12" transform="rotate(22 48 42)" fill="#6B3E26"/><path d="M36 24c0-8 4-14 10-16" stroke="#2F5D50" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="33" cy="31" rx="2" ry="4" fill="#fff" opacity=".25"/></symbol>
+    <symbol id="i-bakhoor" viewBox="0 0 64 64"><path d="M14 40h36l-5 14H19z" fill="#6B3E26"/><rect x="12" y="34" width="40" height="7" rx="3" fill="#C98A2E"/><path d="M26 28c-4-5 4-8 0-14M34 28c-4-5 4-8 0-14M42 28c-4-5 4-8 0-14" stroke="#7A6A5A" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".7"/><rect x="24" y="54" width="16" height="5" rx="2" fill="#C98A2E"/></symbol>
+    <symbol id="i-box" viewBox="0 0 64 64"><path d="M8 22l24-12 24 12v26L32 60 8 48z" fill="#C98A2E"/><path d="M8 22l24 12 24-12" fill="none" stroke="#6B3E26" stroke-width="2.5"/><path d="M32 34v26" stroke="#6B3E26" stroke-width="2.5"/><path d="M18 17l24 12v8" stroke="#FBF6EE" stroke-width="3" fill="none"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" stroke="#7A6A5A" stroke-width="1.8" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16M4 9v11h16V9M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 22V10M12 10C10 5 6 4 3 5c2 3 5 5 9 5zM12 10c2-5 6-6 9-5-2 3-5 5-9 5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 64 64"><rect x="4" y="18" width="34" height="24" rx="3" fill="#C8643B"/><path d="M38 26h12l8 8v8H38z" fill="#6B3E26"/><circle cx="16" cy="46" r="6" fill="#2B2118"/><circle cx="48" cy="46" r="6" fill="#2B2118"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap hbar">
+    <a class="logo" data-go="home" aria-label="Liwa Box home">
+      <svg width="40" height="40" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#2F5D50"/><use href="#i-box" x="12" y="14" width="40" height="40"/><use href="#i-palm" x="22" y="4" width="22" height="22"/></svg>
+      <span>Liwa Box<small>صندوق ليوا</small></span>
+    </a>
+    <nav class="top" aria-label="Main">
+      <a data-go="home" data-i="nav_home">Home</a>
+      <a data-go="sell" data-i="nav_sell">Sell by voice</a>
+      <a data-go="myshop" data-i="nav_myshop">My shop</a>
+      <a data-go="store" data-i="nav_store">Shop Liwa</a>
+      <a data-go="box" data-i="nav_box">City Box</a>
+      <a data-go="palm" data-i="nav_palm">Adopt a Palm</a>
+      <a data-go="about" data-i="nav_about">About</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="bEn" class="on" onclick="setLang('en')">EN</button>
+      <button id="bAr" onclick="setLang('ar')">عربي</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<div class="view" id="v-home">
+  <section class="hero">
+    <div class="pattern"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="demo-pill" data-i="proto_pill">Student prototype · Tatweer Hackathon 2026</span>
+        <h1 style="margin-top:16px" data-i="hero_h">Keep Liwa close, all year round</h1>
+        <p class="lead" data-i="hero_p">Buy again from the honey makers, date farmers and craftspeople you met at the Liwa festivals, delivered together in one shared box to your city.</p>
+        <div class="ctas">
+          <button class="btn btn-primary" data-go="store"><svg width="20" height="20"><use href="#i-user"/></svg><span data-i="cta_visitor">I'm a visitor</span></button>
+          <button class="btn btn-ghost" data-go="sell"><svg width="20" height="20"><use href="#i-mic"/></svg><span data-i="cta_producer">I'm a producer</span></button>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 560 420" role="img" aria-label="Illustration of Liwa dunes, palms and a market stall at sunset">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEBD0"/><stop offset="1" stop-color="#F2C98A"/></linearGradient>
+          <linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6B46A"/><stop offset="1" stop-color="#D49A4C"/></linearGradient>
+          <linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1CF92"/><stop offset="1" stop-color="#E2B270"/></linearGradient>
+          <linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8E2B8"/><stop offset="1" stop-color="#EED09A"/></linearGradient>
+          <clipPath id="clipR"><rect width="560" height="420" rx="34"/></clipPath>
+        </defs>
+        <g clip-path="url(#clipR)">
+          <rect width="560" height="420" fill="url(#sky)"/>
+          <circle cx="400" cy="150" r="62" fill="#F7D79C"/>
+          <circle cx="400" cy="150" r="44" fill="#F3B865"/>
+          <path d="M0 230 C90 170 170 200 250 175 C330 150 420 200 560 160 V420 H0Z" fill="url(#d1)" opacity=".75"/>
+          <path d="M0 280 C120 225 220 270 320 240 C420 210 480 245 560 230 V420 H0Z" fill="url(#d2)"/>
+          <g transform="translate(40 168)"><use href="#i-palm" width="120" height="120"/></g>
+          <g transform="translate(118 188)"><use href="#i-palm" width="96" height="96"/></g>
+          <g transform="translate(440 178)"><use href="#i-palm" width="104" height="104"/></g>
+          <path d="M0 330 C140 290 260 320 360 300 C460 280 510 300 560 296 V420 H0Z" fill="url(#d3)"/>
+          <!-- stall -->
+          <g transform="translate(250 238)">
+            <rect x="0" y="40" width="150" height="70" rx="6" fill="#6B3E26"/>
+            <path d="M-12 40 L75 2 L162 40Z" fill="#C8643B"/>
+            <path d="M-12 40h174v12c-14 8-29 8-43 0-15 8-29 8-44 0-14 8-29 8-43 0-15 8-30 8-44 0z" fill="#FBF6EE"/>
+            <rect x="14" y="62" width="122" height="34" rx="5" fill="#F1E4CF"/>
+            <use href="#i-honey" x="18" y="56" width="34" height="38"/>
+            <use href="#i-dates" x="56" y="58" width="38" height="38"/>
+            <use href="#i-bakhoor" x="98" y="58" width="36" height="36"/>
+          </g>
+          <!-- QR sign -->
+          <g transform="translate(418 270)">
+            <rect x="0" y="0" width="54" height="64" rx="8" fill="#fff" stroke="#E8D6B8" stroke-width="2"/>
+            <rect x="9" y="8" width="36" height="36" rx="3" fill="#2B2118"/>
+            <rect x="13" y="12" width="10" height="10" fill="#fff"/><rect x="31" y="12" width="10" height="10" fill="#fff"/><rect x="13" y="30" width="10" height="10" fill="#fff"/><rect x="31" y="30" width="5" height="5" fill="#fff"/><rect x="38" y="36" width="4" height="4" fill="#fff"/>
+            <rect x="12" y="50" width="30" height="5" rx="2" fill="#2F5D50"/>
+            <rect x="24" y="64" width="6" height="24" fill="#6B3E26"/>
+          </g>
+          <g transform="translate(70 322)"><use href="#i-box" width="64" height="64"/></g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow" data-i="how_eye">How it works</span><h2 data-i="how_h">From a festival stall to your doorstep</h2></div>
+      <div class="grid g3">
+        <div class="card lift"><div class="ico"><svg width="28" height="28" style="color:#6B3E26"><use href="#i-qr"/></svg></div><h3 data-i="how1_h">1. Scan at the stall</h3><p data-i="how1_p">Every producer has a QR code. Scan it once to follow their shop.</p></div>
+        <div class="card lift"><div class="ico"><svg width="28" height="28" style="color:#6B3E26"><use href="#i-store"/></svg></div><h3 data-i="how2_h">2. Reorder from home</h3><p data-i="how2_p">Weeks later, open their shop and order again in a few taps.</p></div>
+        <div class="card lift"><div class="ico"><svg width="30" height="30"><use href="#i-box"/></svg></div><h3 data-i="how3_h">3. One shared box</h3><p data-i="how3_p">Orders for your city travel together in one monthly Liwa Box, so delivery costs less.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dune">
+    <div class="wrap feature">
+      <svg viewBox="0 0 420 340" style="width:100%;max-width:440px" role="img" aria-label="A date palm heavy with fruit">
+        <rect width="420" height="340" rx="30" fill="#F7E6C8"/>
+        <circle cx="320" cy="80" r="40" fill="#F3B865" opacity=".7"/>
+        <path d="M0 270 C120 240 260 260 420 238 V340 H0Z" fill="#E6C48A"/>
+        <g transform="translate(110 40)"><use href="#i-palm" width="230" height="250"/></g>
+        <g fill="#C98A2E"><circle cx="198" cy="166" r="7"/><circle cx="214" cy="172" r="7"/><circle cx="206" cy="184" r="7"/><circle cx="190" cy="180" r="7"/><circle cx="222" cy="186" r="6"/></g>
+        <rect x="40" y="200" width="120" height="70" rx="14" fill="#fff"/>
+        <text x="100" y="228" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="15" fill="#2F5D50">Your bunch</text>
+        <text x="100" y="250" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="600" font-size="12" fill="#7A6A5A">Ripening · July</text>
+      </svg>
+      <div>
+        <span class="eyebrow" data-i="adopt_eye">Signature product</span>
+        <h2 data-i="adopt_h">Adopt a Palm</h2>
+        <p class="muted" style="margin-top:10px;font-size:1.06rem" data-i="adopt_p">Adopt one date bunch on a real Liwa farm this winter. Watch it grow through photo updates, then come back for harvest day in July, or receive your rutab in your city box.</p>
+        <ul>
+          <li data-i="adopt_l1">The farmer is paid months before the harvest</li>
+          <li data-i="adopt_l2">A reason to visit Liwa again in summer</li>
+          <li data-i="adopt_l3">Local young people host harvest days</li>
+        </ul>
+        <button class="btn btn-gold" data-go="palm" data-i="adopt_btn">Adopt a bunch</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow" data-i="imp_eye">Impact</span><h2 data-i="imp_h">What one season could look like</h2><p><span class="demo-pill" data-i="demo">Demo data</span></p></div>
+      <div class="grid g3">
+        <div class="card stat"><div class="num" data-count="12">0</div><div class="lab" data-i="imp1">producers supported</div></div>
+        <div class="card stat"><div class="num" data-count="340">0</div><div class="lab" data-i="imp2">orders delivered</div></div>
+        <div class="card stat"><div class="num"><span data-i="aed">AED</span> <span data-count="4900">0</span></div><div class="lab" data-i="imp3">delivery costs saved</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dune">
+    <div class="wrap feature">
+      <div>
+        <span class="eyebrow" data-i="story_eye">Our story</span>
+        <h2 data-i="story_h">Two students, one big question</h2>
+        <p class="muted" style="margin-top:12px;font-size:1.06rem" data-i="story_p">We're Zayn and Arush, Year 7 students in Dubai. We asked: when the Liwa festival ends, why does the connection with the producers end too? Liwa Box is our answer: simple enough for any producer to use by voice, and useful enough that visitors keep coming back.</p>
+        <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-primary" data-go="about" data-i="story_btn">Read more</button></div>
+      </div>
+      <div class="grid g2">
+        <div class="card"><h3 style="color:var(--palm)">700,000+</h3><p data-i="fact1">visitors at the last Liwa International Festival</p></div>
+        <div class="card"><h3 style="color:var(--palm)">465+</h3><p data-i="fact2">farmers at the 2026 Liwa Dates Festival</p></div>
+        <div class="card"><h3 style="color:var(--gold)">220 km</h3><p data-i="fact3">from Liwa to Abu Dhabi, further to Dubai</p></div>
+        <div class="card"><h3 style="color:var(--terra)" class="onebox" data-i="fact4_h">1 box</h3><p data-i="fact4">one shared delivery per city, each month</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SELL BY VOICE ============ -->
+<div class="view" id="v-sell">
+  <div class="wrap">
+    <div class="phead"><span class="eyebrow" data-i="sell_eye">For producers</span><h1 data-i="sell_h">Describe it. We'll list it.</h1><p data-i="sell_p">Say your product, size and price in Arabic. AI writes a ready-to-sell listing in Arabic and English. You can change anything before publishing.</p></div>
+    <div class="voice-wrap" style="margin-top:24px">
+      <div class="card mic-card">
+        <span class="ai-tag">✦ <span data-i="ai_assist">AI-assisted</span></span>
+        <button class="mic" id="micBtn" aria-label="Record voice note" onclick="liveVoice()"><svg width="56" height="56" style="color:#fff"><use href="#i-mic"/></svg></button>
+        <div class="state-lab" id="stateLab" data-i="hold">Tap to describe your product in Arabic</div>
+        <div class="wave" id="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="transcript" id="transcript">…</div>
+        <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;align-items:center">
+          <button class="btn btn-gold" onclick="demoVoice()"><svg width="20" height="20" style="color:#fff"><use href="#i-mic"/></svg><span data-i="try_demo">Try a demo voice note</span></button>
+          <span class="muted" style="font-size:.85rem" data-i="sim_note">Prototype: the AI listing is simulated with a realistic example.</span>
+        </div>
+      </div>
+      <div class="card listing-card" id="listingCard">
+        <div class="empty" id="emptyState"><div><svg width="70" height="70"><use href="#i-honey"/></svg><p style="margin-top:12px;font-weight:600" data-i="empty_l">Your listing will appear here</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MY SHOP ============ -->
+<div class="view" id="v-myshop">
+  <div class="wrap" style="padding-bottom:60px">
+    <div class="phead"><span class="eyebrow" data-i="shop_eye">Producer dashboard</span><h1 data-i="shop_h">My shop</h1><p data-i="shop_p">Your QR code, your orders and what the shared box saves you, in one place.</p></div>
+    <div class="shop-top" style="margin-top:24px">
+      <div class="card">
+        <div class="shop-card">
+          <div class="avatar"><svg width="52" height="52"><use href="#i-honey"/></svg></div>
+          <div><h2 style="font-size:1.5rem" data-i="p1_name">Umm Saeed's Sidr Honey</h2><p class="muted" style="font-weight:600">📍 <span data-i="p1_place">Mezaira'a, Liwa</span> · <span id="prodCount">3</span> <span data-i="products">products</span></p><span class="demo-pill" style="margin-top:8px" data-i="demo">Demo data</span></div>
+        </div>
+        <div class="grid g2" style="margin-top:22px">
+          <div class="card kpi" style="box-shadow:none;background:var(--sand)"><div class="lab" data-i="k1">Orders this month</div><div class="num">46</div><span class="up">▲ 18%</span></div>
+          <div class="card kpi" style="box-shadow:none;background:var(--sand)"><div class="lab" data-i="k2">Repeat customers</div><div class="num">18</div><span class="up">▲ 6</span></div>
+          <div class="card kpi" style="box-shadow:none;background:var(--sand)"><div class="lab" data-i="k3">Earnings</div><div class="num"><span data-i="aed">AED</span> 6,840</div></div>
+          <div class="card kpi" style="box-shadow:none;background:var(--mint)"><div class="lab" data-i="k4">Delivery saved by the shared box</div><div class="num" style="color:var(--palm)"><span data-i="aed">AED</span> 1,120</div></div>
+        </div>
+      </div>
+      <div class="card qr-box">
+        <h3 data-i="qr_h">Your stall QR code</h3>
+        <div class="qr" id="qrHolder"></div>
+        <p class="muted" style="font-size:.9rem;margin:0" data-i="qr_p">Visitors scan this to follow your shop and reorder from home.</p>
+        <button class="btn btn-primary btn-sm" onclick="openPoster()"><svg width="18" height="18" style="color:#fff"><use href="#i-qr"/></svg><span data-i="poster_btn">Download stall poster</span></button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:24px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h3 data-i="chart_h">Orders per week</h3><span class="demo-pill" data-i="demo">Demo data</span></div>
+      <div class="chart" id="chart"></div>
+      <div class="chart-x" id="chartX"></div>
+      <p class="muted" style="margin-top:14px;font-size:.92rem" data-i="chart_note">Orders kept coming after the festival ended, because visitors could reorder from home.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STOREFRONT ============ -->
+<div class="view" id="v-store">
+  <div class="wrap" style="padding-bottom:60px">
+    <div class="phead"><span class="eyebrow" data-i="store_eye">For visitors</span><h1 data-i="store_h">Shop Liwa from home</h1><p data-i="store_p">This is what you see after scanning a producer's QR code. Choose a producer to browse their shop.</p></div>
+    <div class="tabs" id="prodTabs" style="margin-top:22px"></div>
+    <div class="card" style="margin-bottom:24px">
+      <div class="store-head">
+        <div class="avatar" id="storeAvatar"></div>
+        <div><h2 style="font-size:1.45rem" id="storeName"></h2><p class="muted" style="font-weight:600" id="storePlace"></p><p style="margin-top:8px" id="storeStory"></p></div>
+        <button class="btn btn-ghost btn-sm follow" id="followBtn" onclick="toggleFollow()"></button>
+      </div>
+    </div>
+    <div class="grid g4" id="prodGrid"></div>
+    <div style="text-align:center;margin-top:30px"><button class="btn btn-primary" data-go="box"><svg width="20" height="20" style="color:#fff"><use href="#i-cart"/></svg><span><span data-i="go_box">Go to my City Box</span> (<span class="boxCount">0</span>)</span></button></div>
+  </div>
+</div>
+
+<!-- ============ CITY BOX ============ -->
+<div class="view" id="v-box">
+  <div class="wrap">
+    <div class="phead"><span class="eyebrow" data-i="box_eye">For visitors</span><h1 data-i="box_h">My City Box</h1><p data-i="box_p">Items from different producers travel together in one box to your city. One pickup in Liwa, one trip, much lower delivery cost.</p></div>
+    <h3 style="margin:26px 0 12px" data-i="choose_city">1. Choose your city</h3>
+    <div class="cities" id="cities"></div>
+    <div class="box-grid">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 data-i="in_box">2. In your box</h3><span class="muted" style="font-weight:700"><span class="boxCount">0</span> <span data-i="items">items</span></span></div>
+        <div class="box-ill"><svg width="120" height="110" viewBox="0 0 120 110" id="boxSvg"></svg></div>
+        <div id="boxLines"></div>
+      </div>
+      <div>
+        <div class="cutoff">⏳ <span><span data-i="cutoff">Next box cut-off</span>: <b id="cutDate"></b> · <span data-i="deliv">Delivery</span>: <b id="delDate"></b></span></div>
+        <div class="card calc">
+          <h3 data-i="calc_h">Delivery saving calculator</h3>
+          <div class="vs">
+            <div class="side bad"><svg width="44" height="44"><use href="#i-truck"/></svg><div class="muted" style="font-weight:700;font-size:.85rem" id="sepLab"></div><div class="amt" id="sepAmt"></div></div>
+            <div class="or" data-i="vs">vs</div>
+            <div class="side good"><svg width="44" height="44"><use href="#i-box"/></svg><div class="muted" style="font-weight:700;font-size:.85rem" data-i="one_box">1 shared Liwa Box</div><div class="amt" id="boxAmt"></div></div>
+          </div>
+          <div class="save" id="saveBadge"></div>
+          <p class="muted" style="font-size:.8rem;margin-top:10px" data-i="calc_note">Demo assumptions: AED 35 per separate courier parcel from Liwa; AED 15 per customer in a shared city box.</p>
+        </div>
+        <div class="card" style="margin-top:18px">
+          <div class="sumrow"><span data-i="subtotal">Products</span><span id="subT"></span></div>
+          <div class="sumrow"><span data-i="delivery">Shared box delivery</span><span id="delT"></span></div>
+          <div class="sumrow tot"><span data-i="total">Total</span><span id="totT"></span></div>
+          <button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="checkout()" data-i="preorder">Pre-order · pay on delivery</button>
+          <p class="muted" style="font-size:.8rem;margin-top:10px;text-align:center" data-i="nopay">No online payment in this prototype.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADOPT A PALM ============ -->
+<div class="view" id="v-palm">
+  <section class="hero" style="background:linear-gradient(180deg,#FBF6EE,#F4DFBB)">
+    <div class="pattern"></div>
+    <div class="wrap palm-hero">
+      <div>
+        <span class="eyebrow" data-i="adopt_eye">Signature product</span>
+        <h1 data-i="palm_h">Adopt a bunch on a real Liwa palm</h1>
+        <p class="lead" style="font-size:1.12rem;color:var(--clay);margin:16px 0 24px" data-i="palm_p">Farmers already water and care for the palms. You adopt a bunch, follow it as it ripens, and share in the July harvest.</p>
+        <a class="btn btn-gold" href="#farms" data-i="see_farms">See adoptable palms</a>
+      </div>
+      <svg viewBox="0 0 400 300" style="width:100%;max-width:440px;justify-self:center" role="img" aria-label="Date palms at sunset">
+        <rect width="400" height="300" rx="30" fill="#F6DDB0"/>
+        <circle cx="290" cy="90" r="46" fill="#F3B865"/>
+        <path d="M0 220 C110 190 240 215 400 190 V300 H0Z" fill="#E2B270"/>
+        <g transform="translate(40 40)"><use href="#i-palm" width="190" height="210"/></g>
+        <g transform="translate(220 90)"><use href="#i-palm" width="140" height="150"/></g>
+        <path d="M0 260 C140 240 260 258 400 244 V300 H0Z" fill="#EED09A"/>
+      </svg>
+    </div>
+  </section>
+  <section class="band" style="padding-top:40px">
+    <div class="wrap">
+      <div class="steps4">
+        <div class="card"><div class="step-n">1</div><h3 data-i="ps1_h">Adopt in winter</h3><p data-i="ps1_p">Choose a farm and a date variety. Pay for one bunch.</p></div>
+        <div class="card"><div class="step-n">2</div><h3 data-i="ps2_h">Get photo updates</h3><p data-i="ps2_p">The farmer or a local youth guide sends photos as it grows.</p></div>
+        <div class="card"><div class="step-n">3</div><h3 data-i="ps3_h">Harvest in July</h3><p data-i="ps3_p">Come to the farm for harvest day during the dates season.</p></div>
+        <div class="card"><div class="step-n">4</div><h3 data-i="ps4_h">Enjoy your rutab</h3><p data-i="ps4_p">Or get it delivered fresh in your city box.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band dune" id="farms">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow" data-i="farms_eye">Pilot farms</span><h2 data-i="farms_h">Palms open for adoption</h2><p><span class="demo-pill" data-i="demo">Demo data</span></p></div>
+      <div class="grid g3" id="farmGrid"></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow" data-i="tl_eye">Your bunch's journey</span><h2 data-i="tl_h">From flower to rutab</h2><p data-i="tl_p">A sample of the photo updates you receive.</p></div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div class="view" id="v-about">
+  <div class="wrap" style="padding-bottom:60px">
+    <div class="phead"><span class="eyebrow" data-i="about_eye">About Liwa Box</span><h1 data-i="about_h">From the community, to the community</h1><p data-i="about_p">Visitors come to Al Dhafra for the festivals, but much of the value leaves when they do. Liwa Box keeps it flowing back to Liwa all year.</p></div>
+    <h2 style="margin:36px 0 18px;font-size:1.5rem" data-i="who_h">Who benefits</h2>
+    <div class="grid g3">
+      <div class="card"><div class="ico"><svg width="30" height="30"><use href="#i-honey"/></svg></div><h3 data-i="w1_h">Producers</h3><p data-i="w1_p">Repeat sales after the festival, listings made by voice, and lower delivery cost per order.</p></div>
+      <div class="card"><div class="ico"><svg width="30" height="30" style="color:#6B3E26"><use href="#i-user"/></svg></div><h3 data-i="w2_h">Local young people</h3><p data-i="w2_p">Paid roles as box packers, pickup runners and harvest-day hosts.</p></div>
+      <div class="card"><div class="ico"><svg width="30" height="30"><use href="#i-box"/></svg></div><h3 data-i="w3_h">Visitors</h3><p data-i="w3_p">A simple way to keep buying authentic Liwa products and a reason to come back.</p></div>
+    </div>
+
+    <h2 style="margin:44px 0 18px;font-size:1.5rem" data-i="flow_h">Why the shared box matters</h2>
+    <div class="card flow">
+      <div style="text-align:center"><div style="display:flex;justify-content:center;gap:4px;flex-wrap:wrap"><svg width="40" height="40"><use href="#i-truck"/></svg><svg width="40" height="40"><use href="#i-truck"/></svg><svg width="40" height="40"><use href="#i-truck"/></svg><svg width="40" height="40"><use href="#i-truck"/></svg><svg width="40" height="40"><use href="#i-truck"/></svg></div><h3 style="margin-top:10px;color:var(--terra)" data-i="flow_a">5 producers, 5 separate parcels</h3><p class="muted" data-i="flow_ap">Each one too expensive to send alone.</p></div>
+      <div class="arrow" style="font-size:2rem;color:var(--gold);font-weight:800">→</div>
+      <div style="text-align:center"><svg width="64" height="64"><use href="#i-box"/></svg><h3 style="margin-top:10px;color:var(--palm)" data-i="flow_b">1 pickup in Liwa, 1 trip per city</h3><p class="muted" data-i="flow_bp">The cost is shared, so small orders make sense.</p></div>
+    </div>
+
+    <h2 style="margin:44px 0 8px;font-size:1.5rem" data-i="test_h">What we've learned from testing</h2>
+    <p class="muted" style="margin-bottom:16px" data-i="test_p">We will fill this in as real producers and visitors try the app.</p>
+    <div style="overflow-x:auto"><table class="ttable"><thead><tr><th data-i="th1">Tester role</th><th data-i="th2">What they tried</th><th data-i="th3">What they said</th><th data-i="th4">What we changed</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+
+    <h2 style="margin:44px 0 18px;font-size:1.5rem" data-i="team_h">The team</h2>
+    <div class="grid g2">
+      <div class="card team"><div class="av">Z</div><div><h3>Zayn</h3><p data-i="z_role">Year 7 · Product and demo lead</p></div></div>
+      <div class="card team"><div class="av" style="background:var(--gold)">A</div><div><h3>Arush</h3><p data-i="a_role">Year 7 · Research and evidence lead</p></div></div>
+    </div>
+    <p class="src" data-i="src">Figures: Liwa International Festival visitor numbers (Gulf News, Oct 2026); Liwa Dates Festival 2026 farmers (Gulf News, Aug 2026). All shop, order and farm figures in this prototype are demo data.</p>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="pattern"></div>
+  <div class="wrap fgrid">
+    <div>
+      <div class="logo" style="color:#fff"><svg width="40" height="40" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#C98A2E"/><use href="#i-box" x="12" y="14" width="40" height="40"/></svg><span>Liwa Box<small style="color:#F3E2C2">صندوق ليوا</small></span></div>
+      <p style="margin-top:14px;max-width:440px;opacity:.85" data-i="foot">Liwa Box: from the community, to the community. A student prototype by Zayn and Arush for the Tatweer Hackathon 2026.</p>
+    </div>
+    <div class="links">
+      <a data-go="home" data-i="nav_home">Home</a><a data-go="sell" data-i="nav_sell">Sell by voice</a><a data-go="store" data-i="nav_store">Shop Liwa</a><a data-go="box" data-i="nav_box">City Box</a><a data-go="palm" data-i="nav_palm">Adopt a Palm</a><a data-go="about" data-i="nav_about">About</a>
+      <a onclick="setLang(lang==='en'?'ar':'en')">EN | عربي</a>
+    </div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Mobile">
+  <a data-go="home"><svg width="22" height="22"><use href="#i-home"/></svg><span data-i="t_home">Home</span></a>
+  <a data-go="sell"><svg width="22" height="22"><use href="#i-mic"/></svg><span data-i="t_sell">Sell</span></a>
+  <a data-go="store"><svg width="22" height="22"><use href="#i-store"/></svg><span data-i="t_store">Shop</span></a>
+  <a data-go="box"><svg width="22" height="22"><use href="#i-cart"/></svg><span data-i="t_box">Box</span></a>
+  <a data-go="palm"><svg width="22" height="22"><use href="#i-leaf"/></svg><span data-i="t_palm">Palm</span></a>
+</nav>
+
+<div class="toast" id="toast"><span class="ck"><svg width="16" height="16"><use href="#i-check"/></svg></span><span id="toastMsg"></span></div>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+
+<script>
+/* ---------------- Translations ---------------- */
+const T={
+en:{nav_home:"Home",nav_sell:"Sell by voice",nav_myshop:"My shop",nav_store:"Shop Liwa",nav_box:"City Box",nav_palm:"Adopt a Palm",nav_about:"About",
+proto_pill:"Student prototype · Tatweer Hackathon 2026",hero_h:"Keep Liwa close, all year round",hero_p:"Buy again from the honey makers, date farmers and craftspeople you met at the Liwa festivals, delivered together in one shared box to your city.",cta_visitor:"I'm a visitor",cta_producer:"I'm a producer",
+how_eye:"How it works",how_h:"From a festival stall to your doorstep",how1_h:"1. Scan at the stall",how1_p:"Every producer has a QR code. Scan it once to follow their shop.",how2_h:"2. Reorder from home",how2_p:"Weeks later, open their shop and order again in a few taps.",how3_h:"3. One shared box",how3_p:"Orders for your city travel together in one monthly Liwa Box, so delivery costs less.",
+adopt_eye:"Signature product",adopt_h:"Adopt a Palm",adopt_p:"Adopt one date bunch on a real Liwa farm this winter. Watch it grow through photo updates, then come back for harvest day in July, or receive your rutab in your city box.",adopt_l1:"The farmer is paid months before the harvest",adopt_l2:"A reason to visit Liwa again in summer",adopt_l3:"Local young people host harvest days",adopt_btn:"Adopt a bunch",
+imp_eye:"Impact",imp_h:"What one season could look like",demo:"Demo data",imp1:"producers supported",imp2:"orders delivered",imp3:"delivery costs saved",aed:"AED",
+story_eye:"Our story",story_h:"Two students, one big question",story_p:"We're Zayn and Arush, Year 7 students in Dubai. We asked: when the Liwa festival ends, why does the connection with the producers end too? Liwa Box is our answer: simple enough for any producer to use by voice, and useful enough that visitors keep coming back.",story_btn:"Read more",
+fact1:"visitors at the last Liwa International Festival",fact2:"farmers at the 2026 Liwa Dates Festival",fact3:"from Liwa to Abu Dhabi, further to Dubai",fact4_h:"1 box",fact4:"one shared delivery per city, each month",
+sell_eye:"For producers",sell_h:"Describe it. We'll list it.",sell_p:"Say your product, size and price in Arabic. AI writes a ready-to-sell listing in Arabic and English. You can change anything before publishing.",ai_assist:"AI-assisted",hold:"Tap to describe your product in Arabic",try_demo:"Try a demo voice note",sim_note:"Prototype: the AI listing is simulated with a realistic example.",empty_l:"Your listing will appear here",
+listening:"Listening…",writing:"AI is writing your listing…",done_lab:"Listing ready. Tap any field to edit.",nolive:"Live voice isn't available in this browser, so here is the demo.",
+f_name_ar:"Name (Arabic)",f_name_en:"Name (English)",f_desc_ar:"Description (Arabic)",f_desc_en:"Description (English)",f_weight:"Size",f_price:"Price",f_cat:"Category",publish:"Publish to my shop",published:"Published! Your product is now in your shop.",redo:"Record again",
+shop_eye:"Producer dashboard",shop_h:"My shop",shop_p:"Your QR code, your orders and what the shared box saves you, in one place.",products:"products",k1:"Orders this month",k2:"Repeat customers",k3:"Earnings",k4:"Delivery saved by the shared box",qr_h:"Your stall QR code",qr_p:"Visitors scan this to follow your shop and reorder from home.",poster_btn:"Download stall poster",chart_h:"Orders per week",chart_note:"Orders kept coming after the festival ended, because visitors could reorder from home.",
+p1_name:"Umm Saeed's Sidr Honey",p1_place:"Mezaira'a, Liwa",
+store_eye:"For visitors",store_h:"Shop Liwa from home",store_p:"This is what you see after scanning a producer's QR code. Choose a producer to browse their shop.",follow:"+ Follow",following:"✓ Following",go_box:"Go to my City Box",added:"Added to your City Box",
+box_eye:"For visitors",box_h:"My City Box",box_p:"Items from different producers travel together in one box to your city. One pickup in Liwa, one trip, much lower delivery cost.",choose_city:"1. Choose your city",in_box:"2. In your box",items:"items",cutoff:"Next box cut-off",deliv:"Delivery",calc_h:"Delivery saving calculator",vs:"vs",one_box:"1 shared Liwa Box",sep:"separate parcels",sep1:"separate parcel",you_save:"You save",calc_note:"Demo assumptions: AED 35 per separate courier parcel from Liwa; AED 15 per customer in a shared city box.",subtotal:"Products",delivery:"Shared box delivery",total:"Total",preorder:"Pre-order · pay on delivery",nopay:"No online payment in this prototype.",empty_box:"Your box is empty. Add products from Shop Liwa.",shop_now:"Shop Liwa",ordered_h:"Your Liwa Box is booked!",ordered_p:"Your producers have been notified. A local packer in Liwa will prepare your box, and it travels with everyone else's to",ok:"Done",
+palm_h:"Adopt a bunch on a real Liwa palm",palm_p:"Farmers already water and care for the palms. You adopt a bunch, follow it as it ripens, and share in the July harvest.",see_farms:"See adoptable palms",ps1_h:"Adopt in winter",ps1_p:"Choose a farm and a date variety. Pay for one bunch.",ps2_h:"Get photo updates",ps2_p:"The farmer or a local youth guide sends photos as it grows.",ps3_h:"Harvest in July",ps3_p:"Come to the farm for harvest day during the dates season.",ps4_h:"Enjoy your rutab",ps4_p:"Or get it delivered fresh in your city box.",farms_eye:"Pilot farms",farms_h:"Palms open for adoption",variety:"Variety",bunches:"Bunches left",per_bunch:"per bunch",adopt_one:"Adopt one bunch",tl_eye:"Your bunch's journey",tl_h:"From flower to rutab",tl_p:"A sample of the photo updates you receive.",
+adopt_m_h:"Adopt a bunch",adopt_m_p:"How would you like to enjoy your harvest?",opt1:"Come for harvest day in July",opt1p:"Pick your dates with the farmer's family",opt2:"Deliver in my city box",opt2p:"Fresh rutab sent with July's box",confirm:"Confirm adoption",cert_h:"You've adopted a palm bunch!",cert_p:"Your first photo update arrives in February, when the palm flowers.",
+about_eye:"About Liwa Box",about_h:"From the community, to the community",about_p:"Visitors come to Al Dhafra for the festivals, but much of the value leaves when they do. Liwa Box keeps it flowing back to Liwa all year.",who_h:"Who benefits",w1_h:"Producers",w1_p:"Repeat sales after the festival, listings made by voice, and lower delivery cost per order.",w2_h:"Local young people",w2_p:"Paid roles as box packers, pickup runners and harvest-day hosts.",w3_h:"Visitors",w3_p:"A simple way to keep buying authentic Liwa products and a reason to come back.",flow_h:"Why the shared box matters",flow_a:"5 producers, 5 separate parcels",flow_ap:"Each one too expensive to send alone.",flow_b:"1 pickup in Liwa, 1 trip per city",flow_bp:"The cost is shared, so small orders make sense.",test_h:"What we've learned from testing",test_p:"We will fill this in as real producers and visitors try the app.",th1:"Tester role",th2:"What they tried",th3:"What they said",th4:"What we changed",team_h:"The team",z_role:"Year 7 · Product and demo lead",a_role:"Year 7 · Research and evidence lead",src:"Figures: Liwa International Festival visitor numbers (Gulf News, Oct 2026); Liwa Dates Festival 2026 farmers (Gulf News, Aug 2026). All shop, order and farm figures in this prototype are demo data.",
+foot:"Liwa Box: from the community, to the community. A student prototype by Zayn and Arush for the Tatweer Hackathon 2026.",t_home:"Home",t_sell:"Sell",t_store:"Shop",t_box:"Box",t_palm:"Palm",
+poster_h:"Stall poster",poster_scan:"Scan to reorder from home",print:"Print poster",
+w:["Wk 1","Wk 2","Wk 3","Wk 4","Wk 5","Wk 6"],weekNote:["","Festival","","","After","After"]},
+ar:{nav_home:"الرئيسية",nav_sell:"البيع بالصوت",nav_myshop:"متجري",nav_store:"تسوّق من ليوا",nav_box:"صندوق المدينة",nav_palm:"تبنَّ نخلة",nav_about:"من نحن",
+proto_pill:"نموذج أولي من طلاب · هاكاثون تطوير 2026",hero_h:"ليوا قريبة منك طوال العام",hero_p:"اشترِ مجددًا من منتجي العسل ومزارعي التمور والحرفيين الذين قابلتهم في مهرجانات ليوا، وتصلك طلباتك معًا في صندوق واحد مشترك إلى مدينتك.",cta_visitor:"أنا زائر",cta_producer:"أنا منتج",
+how_eye:"كيف يعمل",how_h:"من منصة المهرجان إلى باب بيتك",how1_h:"١. امسح الرمز عند المنصة",how1_p:"لكل منتج رمز QR. امسحه مرة واحدة لتتابع متجره.",how2_h:"٢. اطلب مجددًا من البيت",how2_p:"بعد أسابيع، افتح متجره واطلب مرة أخرى بلمسات قليلة.",how3_h:"٣. صندوق واحد مشترك",how3_p:"تُشحن طلبات مدينتك معًا في صندوق ليوا الشهري، فتقل تكلفة التوصيل.",
+adopt_eye:"المنتج المميز",adopt_h:"تبنَّ نخلة",adopt_p:"تبنَّ عذقًا واحدًا من التمر في مزرعة حقيقية في ليوا هذا الشتاء. تابع نموه بالصور، ثم عُد في يوليو ليوم الحصاد، أو استلم رطبك في صندوق مدينتك.",adopt_l1:"يحصل المزارع على أجره قبل الحصاد بأشهر",adopt_l2:"سبب لزيارة ليوا مجددًا في الصيف",adopt_l3:"الشباب المحليون يستضيفون أيام الحصاد",adopt_btn:"تبنَّ عذقًا",
+imp_eye:"الأثر",imp_h:"كيف قد يبدو موسم واحد",demo:"بيانات تجريبية",imp1:"منتجًا تم دعمهم",imp2:"طلبًا تم توصيله",imp3:"وفرٌ في تكاليف التوصيل",aed:"درهم",
+story_eye:"قصتنا",story_h:"طالبان وسؤال كبير",story_p:"نحن زين وأروش، طالبان في الصف السابع في دبي. تساءلنا: عندما ينتهي مهرجان ليوا، لماذا تنتهي العلاقة مع المنتجين أيضًا؟ صندوق ليوا هو إجابتنا: بسيط بما يكفي ليستخدمه أي منتج بصوته، ومفيد بما يكفي ليعود الزوار دائمًا.",story_btn:"اقرأ المزيد",
+fact1:"زائر في آخر دورة لمهرجان ليوا الدولي",fact2:"مزارعًا في مهرجان ليوا للرطب 2026",fact3:"من ليوا إلى أبوظبي، وأبعد إلى دبي",fact4_h:"صندوق واحد",fact4:"توصيل واحد مشترك لكل مدينة كل شهر",
+sell_eye:"للمنتجين",sell_h:"صِف منتجك، ونحن ننشره",sell_p:"قل اسم منتجك وحجمه وسعره بالعربية. يكتب الذكاء الاصطناعي إعلانًا جاهزًا للبيع بالعربية والإنجليزية، ويمكنك تعديل أي شيء قبل النشر.",ai_assist:"بمساعدة الذكاء الاصطناعي",hold:"اضغط لتصف منتجك بالعربية",try_demo:"جرّب رسالة صوتية تجريبية",sim_note:"نموذج أولي: الإعلان مُحاكى بمثال واقعي.",empty_l:"سيظهر إعلانك هنا",
+listening:"جارٍ الاستماع…",writing:"الذكاء الاصطناعي يكتب إعلانك…",done_lab:"الإعلان جاهز. اضغط على أي حقل لتعديله.",nolive:"الصوت المباشر غير متاح في هذا المتصفح، وهذا مثال تجريبي.",
+f_name_ar:"الاسم (عربي)",f_name_en:"الاسم (إنجليزي)",f_desc_ar:"الوصف (عربي)",f_desc_en:"الوصف (إنجليزي)",f_weight:"الحجم",f_price:"السعر",f_cat:"الفئة",publish:"انشر في متجري",published:"تم النشر! منتجك الآن في متجرك.",redo:"سجّل مرة أخرى",
+shop_eye:"لوحة المنتج",shop_h:"متجري",shop_p:"رمز QR الخاص بك، وطلباتك، وما يوفره لك الصندوق المشترك، في مكان واحد.",products:"منتجات",k1:"طلبات هذا الشهر",k2:"عملاء عائدون",k3:"الأرباح",k4:"وفر التوصيل بفضل الصندوق المشترك",qr_h:"رمز QR لمنصتك",qr_p:"يمسحه الزوار لمتابعة متجرك والطلب مجددًا من البيت.",poster_btn:"حمّل ملصق المنصة",chart_h:"الطلبات أسبوعيًا",chart_note:"استمرت الطلبات بعد انتهاء المهرجان، لأن الزوار يستطيعون الطلب مجددًا من البيت.",
+p1_name:"عسل سدر أم سعيد",p1_place:"مزيرعة، ليوا",
+store_eye:"للزوار",store_h:"تسوّق من ليوا وأنت في بيتك",store_p:"هذا ما تراه بعد مسح رمز QR لأحد المنتجين. اختر منتجًا لتتصفح متجره.",follow:"+ متابعة",following:"✓ تتابعه",go_box:"اذهب إلى صندوق مدينتي",added:"أُضيف إلى صندوق مدينتك",
+box_eye:"للزوار",box_h:"صندوق مدينتي",box_p:"تُشحن منتجات من منتجين مختلفين معًا في صندوق واحد إلى مدينتك. استلام واحد في ليوا، ورحلة واحدة، وتكلفة توصيل أقل بكثير.",choose_city:"١. اختر مدينتك",in_box:"٢. في صندوقك",items:"منتجات",cutoff:"آخر موعد للصندوق القادم",deliv:"التوصيل",calc_h:"حاسبة توفير التوصيل",vs:"مقابل",one_box:"صندوق ليوا مشترك واحد",sep:"طرود منفصلة",sep1:"طرد منفصل",you_save:"توفّر",calc_note:"افتراضات تجريبية: 35 درهمًا لكل طرد منفصل من ليوا، و15 درهمًا لكل عميل في صندوق المدينة المشترك.",subtotal:"المنتجات",delivery:"توصيل الصندوق المشترك",total:"المجموع",preorder:"اطلب مسبقًا · الدفع عند الاستلام",nopay:"لا يوجد دفع إلكتروني في هذا النموذج.",empty_box:"صندوقك فارغ. أضف منتجات من صفحة تسوّق من ليوا.",shop_now:"تسوّق من ليوا",ordered_h:"تم حجز صندوق ليوا الخاص بك!",ordered_p:"تم إشعار المنتجين. سيجهّز شاب محلي في ليوا صندوقك، وسيُشحن مع صناديق الآخرين إلى",ok:"تم",
+palm_h:"تبنَّ عذقًا من نخلة حقيقية في ليوا",palm_p:"المزارعون يسقون النخيل ويعتنون به أصلًا. أنت تتبنى عذقًا، وتتابعه حتى ينضج، وتشارك في حصاد يوليو.",see_farms:"شاهد النخيل المتاح للتبني",ps1_h:"تبنَّ في الشتاء",ps1_p:"اختر مزرعة وصنف التمر، وادفع ثمن عذق واحد.",ps2_h:"استلم صور النمو",ps2_p:"يرسل المزارع أو مرشد شاب من المنطقة صورًا مع نمو العذق.",ps3_h:"احصد في يوليو",ps3_p:"تعال إلى المزرعة في يوم الحصاد خلال موسم الرطب.",ps4_h:"استمتع برطبك",ps4_p:"أو استلمه طازجًا في صندوق مدينتك.",farms_eye:"مزارع تجريبية",farms_h:"نخيل متاح للتبني",variety:"الصنف",bunches:"العذوق المتبقية",per_bunch:"للعذق",adopt_one:"تبنَّ عذقًا واحدًا",tl_eye:"رحلة عذقك",tl_h:"من الزهرة إلى الرطب",tl_p:"نموذج من الصور التي تصلك.",
+adopt_m_h:"تبنَّ عذقًا",adopt_m_p:"كيف تحب أن تستمتع بحصادك؟",opt1:"احضر يوم الحصاد في يوليو",opt1p:"اقطف تمرك مع عائلة المزارع",opt2:"وصّله في صندوق مدينتي",opt2p:"رطب طازج مع صندوق يوليو",confirm:"أكّد التبني",cert_h:"لقد تبنيت عذق نخلة!",cert_p:"تصلك أول صورة في فبراير عندما تُزهر النخلة.",
+about_eye:"عن صندوق ليوا",about_h:"من المجتمع، إلى المجتمع",about_p:"يأتي الزوار إلى الظفرة من أجل المهرجانات، لكن جزءًا كبيرًا من القيمة يغادر معهم. صندوق ليوا يعيدها إلى ليوا طوال العام.",who_h:"من المستفيد",w1_h:"المنتجون",w1_p:"مبيعات متكررة بعد المهرجان، وإعلانات بالصوت، وتكلفة توصيل أقل لكل طلب.",w2_h:"الشباب المحليون",w2_p:"وظائف مدفوعة في تعبئة الصناديق ونقلها واستضافة أيام الحصاد.",w3_h:"الزوار",w3_p:"طريقة سهلة لمواصلة شراء منتجات ليوا الأصيلة، وسبب للعودة.",flow_h:"لماذا يهم الصندوق المشترك",flow_a:"٥ منتجين، ٥ طرود منفصلة",flow_ap:"كل طرد مكلف جدًا إذا أُرسل وحده.",flow_b:"استلام واحد في ليوا، ورحلة واحدة لكل مدينة",flow_bp:"التكلفة مشتركة، فتصبح الطلبات الصغيرة مجدية.",test_h:"ما تعلمناه من التجربة",test_p:"سنملأ هذا الجدول عندما يجرب منتجون وزوار حقيقيون التطبيق.",th1:"دور المختبِر",th2:"ما جربه",th3:"ما قاله",th4:"ما غيّرناه",team_h:"الفريق",z_role:"الصف السابع · قائد المنتج والعرض",a_role:"الصف السابع · قائد البحث والأدلة",src:"الأرقام: أعداد زوار مهرجان ليوا الدولي (غلف نيوز، أكتوبر 2026)؛ مزارعو مهرجان ليوا للرطب 2026 (غلف نيوز، أغسطس 2026). جميع أرقام المتاجر والطلبات والمزارع في هذا النموذج بيانات تجريبية.",
+foot:"صندوق ليوا: من المجتمع، إلى المجتمع. نموذج أولي من إعداد الطالبين زين وأروش لهاكاثون تطوير 2026.",t_home:"الرئيسية",t_sell:"بِع",t_store:"تسوّق",t_box:"الصندوق",t_palm:"نخلة",
+poster_h:"ملصق المنصة",poster_scan:"امسح لتطلب مجددًا من البيت",print:"اطبع الملصق",
+w:["أ١","أ٢","أ٣","أ٤","أ٥","أ٦"],weekNote:["","المهرجان","","","بعده","بعده"]}
+};
+
+/* ---------------- Data (demo) ---------------- */
+const producers=[
+ {id:"honey",icon:"i-honey",en:"Umm Saeed's Sidr Honey",ar:"عسل سدر أم سعيد",place_en:"Mezaira'a, Liwa",place_ar:"مزيرعة، ليوا",
+  story_en:"Three generations of beekeeping among the Sidr and Samar trees of Liwa.",story_ar:"ثلاثة أجيال من تربية النحل بين أشجار السدر والسمر في ليوا.",
+  products:[
+   {id:"h1",en:"Sidr Honey",ar:"عسل سدر",size_en:"500 g",size_ar:"٥٠٠ غرام",price:180,cat_en:"Honey",cat_ar:"عسل"},
+   {id:"h2",en:"Samar Honey",ar:"عسل سمر",size_en:"500 g",size_ar:"٥٠٠ غرام",price:140,cat_en:"Honey",cat_ar:"عسل"},
+   {id:"h3",en:"Sidr Honeycomb",ar:"شهد عسل السدر",size_en:"1 kg",size_ar:"١ كيلو",price:260,cat_en:"Honey",cat_ar:"عسل"}]},
+ {id:"dates",icon:"i-dates",en:"Al Nakheel Family Dates",ar:"تمور عائلة النخيل",place_en:"Liwa Oasis",place_ar:"واحة ليوا",
+  story_en:"A family farm of 400 palms, picking Khalas and Fard by hand every summer.",story_ar:"مزرعة عائلية فيها ٤٠٠ نخلة، يُقطف فيها الخلاص والفرض باليد كل صيف.",
+  products:[
+   {id:"d1",en:"Khalas Dates",ar:"تمر خلاص",size_en:"1 kg",size_ar:"١ كيلو",price:45,cat_en:"Dates",cat_ar:"تمور"},
+   {id:"d2",en:"Fard Dates",ar:"تمر فرض",size_en:"1 kg",size_ar:"١ كيلو",price:35,cat_en:"Dates",cat_ar:"تمور"},
+   {id:"d3",en:"Date Paste",ar:"معجون تمر",size_en:"500 g",size_ar:"٥٠٠ غرام",price:25,cat_en:"Dates",cat_ar:"تمور"},
+   {id:"d4",en:"Date Syrup (Dibs)",ar:"دبس تمر",size_en:"500 ml",size_ar:"٥٠٠ مل",price:30,cat_en:"Dates",cat_ar:"تمور"}]},
+ {id:"bakhoor",icon:"i-bakhoor",en:"Bakhoor Al Dhafra",ar:"بخور الظفرة",place_en:"Hameem, Al Dhafra",place_ar:"حميم، الظفرة",
+  story_en:"Hand-blended bakhoor and dukhoon made in a family majlis.",story_ar:"بخور ودخون ممزوج يدويًا في مجلس العائلة.",
+  products:[
+   {id:"b1",en:"Oud Bakhoor",ar:"بخور العود",size_en:"100 g",size_ar:"١٠٠ غرام",price:120,cat_en:"Bakhoor",cat_ar:"بخور"},
+   {id:"b2",en:"Dukhoon Blend",ar:"خلطة دخون",size_en:"50 g",size_ar:"٥٠ غرام",price:80,cat_en:"Bakhoor",cat_ar:"بخور"},
+   {id:"b3",en:"Clay Mabkhara",ar:"مبخرة فخار",size_en:"1 piece",size_ar:"قطعة واحدة",price:95,cat_en:"Crafts",cat_ar:"حرف"}]}
+];
+const cities=[
+ {id:"ad",en:"Abu Dhabi",ar:"أبوظبي",cut:"2026-12-28",del:"2026-12-31",km:"220 km"},
+ {id:"dxb",en:"Dubai",ar:"دبي",cut:"2026-12-27",del:"2026-12-30",km:"340 km"},
+ {id:"ain",en:"Al Ain",ar:"العين",cut:"2026-12-29",del:"2027-01-02",km:"330 km"}];
+const farms=[
+ {id:"f1",en:"Al Wadi Farm",ar:"مزرعة الوادي",var_en:"Khalas",var_ar:"خلاص",left:12,total:20,price:150,tag_en:"Most loved",tag_ar:"الأكثر طلبًا"},
+ {id:"f2",en:"Al Sidra Farm",ar:"مزرعة السدرة",var_en:"Fard",var_ar:"فرض",left:8,total:16,price:120,tag_en:"Family farm",tag_ar:"مزرعة عائلية"},
+ {id:"f3",en:"Nakhlat Al Khair Farm",ar:"مزرعة نخلة الخير",var_en:"Lulu",var_ar:"لولو",left:15,total:18,price:140,tag_en:"Early harvest",tag_ar:"حصاد مبكر"}];
+const timeline=[
+ {en:"Flowering",ar:"الإزهار",m_en:"February",m_ar:"فبراير",done:true},
+ {en:"Pollination",ar:"التلقيح",m_en:"March",m_ar:"مارس",done:true},
+ {en:"Green fruit (Kimri)",ar:"الكمري",m_en:"April – May",m_ar:"أبريل – مايو"},
+ {en:"Turning yellow (Khalal)",ar:"الخلال",m_en:"June",m_ar:"يونيو"},
+ {en:"Harvest (Rutab)",ar:"الرطب",m_en:"July",m_ar:"يوليو"}];
+const weekly=[6,22,18,9,11,14];
+
+/* ---------------- State ---------------- */
+let lang="en", view="home", curProd="honey", city="dxb", followed={}, box={h1:1,d1:2,b2:1}, chosenOpt=1;
+const L=(o,k)=>o[k+"_"+lang]??o[lang]??o[k];
+const t=k=>T[lang][k]??T.en[k]??k;
+const num=n=>lang==="ar"?n.toLocaleString("ar-EG"):n.toLocaleString("en-US");
+const money=n=>lang==="ar"?num(n)+" درهم":"AED "+num(n);
+const fmtDate=d=>new Date(d+"T12:00:00").toLocaleDateString(lang==="ar"?"ar-AE":"en-GB",{day:"numeric",month:"short"});
+const allProducts=()=>producers.flatMap(p=>p.products.map(x=>({...x,prod:p})));
+
+/* ---------------- Language ---------------- */
+function setLang(l){
+  lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
+  document.getElementById("bEn").classList.toggle("on",l==="en");document.getElementById("bAr").classList.toggle("on",l==="ar");
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=t(el.dataset.i);if(typeof v==="string")el.textContent=v});
+  renderAll();
+}
+
+/* ---------------- Router ---------------- */
+function go(v){
+  view=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+  document.querySelectorAll("[data-go]").forEach(a=>a.classList.toggle("active",a.dataset.go===v));
+  window.scrollTo({top:0,behavior:"instant"});
+  if(v==="home")countUp();
+  if(v==="myshop")drawChart();
+  history.replaceState(null,"","#"+v);
+}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a){e.preventDefault();go(a.dataset.go)}});
+
+/* ---------------- Home counters ---------------- */
+function countUp(){
+  document.querySelectorAll("[data-count]").forEach(el=>{
+    const end=+el.dataset.count;let s=null;
+    const step=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/1200,1);el.textContent=num(Math.round(end*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+}
+
+/* ---------------- Voice listing ---------------- */
+const DEMO={ar:"عسل سدر، خمسمية غرام، بمية وثمانين درهم",name_ar:"عسل سدر جبلي",name_en:"Pure Sidr Honey",desc_ar:"عسل سدر طبيعي من مناحل ليوا، كثيف القوام وغني بالنكهة. مثالي للضيافة والهدايا.",desc_en:"Natural Sidr honey from Liwa's family apiaries: thick, rich and fragrant. Perfect for guests and gifts.",w_ar:"٥٠٠ غرام",w_en:"500 g",price:180,cat_ar:"عسل",cat_en:"Honey"};
+let busy=false,lastListing=null;
+function setState(k){document.getElementById("stateLab").textContent=t(k)}
+function typeText(el,text,ms=45){return new Promise(r=>{el.textContent="";let i=0;const words=text.split(" ");const iv=setInterval(()=>{el.textContent+=(i?" ":"")+words[i];i++;if(i>=words.length){clearInterval(iv);r()}},ms*4)})}
+async function demoVoice(fromLive){
+  if(busy)return;busy=true;
+  const mic=document.getElementById("micBtn"),wave=document.getElementById("wave"),tr=document.getElementById("transcript");
+  if(!fromLive){mic.classList.add("rec");wave.classList.add("on");setState("listening");await typeText(tr,DEMO.ar);await wait(500)}
+  mic.classList.remove("rec");wave.classList.remove("on");
+  renderListingLoading();setState("writing");await wait(1900);
+  lastListing={...DEMO};renderListing();setState("done_lab");busy=false;
+}
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+function liveVoice(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast(t("nolive"));demoVoice();return}
+  if(busy)return;busy=true;
+  const rec=new SR();rec.lang="ar-AE";rec.interimResults=true;
+  const mic=document.getElementById("micBtn"),wave=document.getElementById("wave"),tr=document.getElementById("transcript");
+  mic.classList.add("rec");wave.classList.add("on");setState("listening");tr.textContent="…";let final="";
+  rec.onresult=e=>{final=[...e.results].map(r=>r[0].transcript).join(" ");tr.textContent=final};
+  rec.onerror=()=>{mic.classList.remove("rec");wave.classList.remove("on");busy=false;toast(t("nolive"));demoVoice()};
+  rec.onend=async()=>{
+    mic.classList.remove("rec");wave.classList.remove("on");
+    if(!final.trim()){busy=false;demoVoice();return}
+    renderListingLoading();setState("writing");await wait(1600);
+    lastListing=parseLive(final);renderListing();setState("done_lab");busy=false;
+  };
+  rec.start();setTimeout(()=>{try{rec.stop()}catch(e){}},7000);
+}
+function parseLive(txt){
+  const nums=(txt.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).match(/\d+/g)||[]).map(Number);
+  const dict={"عسل":"Honey","سدر":"Sidr","سمر":"Samar","تمر":"Dates","تمور":"Dates","خلاص":"Khalas","فرض":"Fard","بخور":"Bakhoor","عود":"Oud","دبس":"Date Syrup","دخون":"Dukhoon","مبخرة":"Incense Burner","رطب":"Rutab"};
+  const words=txt.split(/[\s،,]+/);
+  const nameAr=words.filter(w=>!/\d|[٠-٩]|غرام|جرام|كيلو|درهم|بمية|خمسمية/.test(w)).slice(0,3).join(" ")||DEMO.name_ar;
+  const en=words.map(w=>dict[w]).filter(Boolean);
+  const nameEn=en.length?[...new Set(en)].reverse().join(" "):"Liwa Product";
+  const cat=/عسل/.test(txt)?["عسل","Honey"]:/تمر|رطب|دبس/.test(txt)?["تمور","Dates"]:/بخور|دخون|عود/.test(txt)?["بخور","Bakhoor"]:["منتجات محلية","Local products"];
+  return {...DEMO,name_ar:nameAr,name_en:nameEn,desc_ar:"منتج محلي أصيل من ليوا، يُحضَّر بعناية في بيت المنتج.",desc_en:"An authentic local product from Liwa, prepared with care in the producer's home.",
+    w_ar:nums.length>1?num(nums[0])+" غرام":DEMO.w_ar,w_en:nums.length>1?nums[0]+" g":DEMO.w_en,price:nums.length?nums[nums.length-1]:DEMO.price,cat_ar:cat[0],cat_en:cat[1]};
+}
+function renderListingLoading(){
+  document.getElementById("listingCard").innerHTML=`<span class="ai-tag">✦ ${t("writing")}</span><div style="display:flex;gap:16px;margin:18px 0"><div class="shimmer" style="width:88px;height:88px;border-radius:18px;margin:0"></div><div style="flex:1"><div class="shimmer" style="width:70%;height:22px"></div><div class="shimmer" style="width:45%"></div></div></div>${'<div class="shimmer"></div>'.repeat(6)}<div class="shimmer" style="width:60%"></div>`;
+}
+function renderListing(){
+  const d=lastListing;if(!d)return;
+  const f=(k,v,cls="")=>`<div class="field"><span class="k">${t(k)}</span><span class="v ${cls}" contenteditable="true" spellcheck="false">${v}</span><svg class="pen" width="18" height="18"><use href="#i-pen"/></svg></div>`;
+  document.getElementById("listingCard").innerHTML=`
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="ai-tag">✦ ${t("ai_assist")}</span><span class="chip">${lang==="ar"?d.cat_ar:d.cat_en}</span></div>
+   <div class="prod-hero"><div class="prod-thumb"><svg width="62" height="62"><use href="#i-honey"/></svg></div><div><h2 style="font-size:1.4rem" class="ar">${d.name_ar}</h2><div style="font-weight:700;color:var(--clay)">${d.name_en}</div><div class="price" style="margin-top:4px">${money(d.price)}</div></div></div>
+   ${f("f_name_ar",d.name_ar,"ar")}${f("f_name_en",d.name_en)}${f("f_desc_ar",d.desc_ar,"ar")}${f("f_desc_en",d.desc_en)}${f("f_weight",lang==="ar"?d.w_ar:d.w_en)}${f("f_price",money(d.price))}
+   <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn btn-primary" onclick="publishListing()">${t("publish")}</button><button class="btn btn-ghost" onclick="resetVoice()">${t("redo")}</button></div>`;
+}
+function resetVoice(){lastListing=null;document.getElementById("transcript").textContent="…";setState("hold");document.getElementById("listingCard").innerHTML=`<div class="empty"><div><svg width="70" height="70"><use href="#i-honey"/></svg><p style="margin-top:12px;font-weight:600">${t("empty_l")}</p></div></div>`}
+function publishListing(){
+  const d=lastListing,p=producers[0];
+  const v=[...document.querySelectorAll("#listingCard .field .v")].map(x=>x.textContent.trim());
+  if(!p.products.find(x=>x.id==="new1")) p.products.unshift({id:"new1",en:v[1]||d.name_en,ar:v[0]||d.name_ar,size_en:d.w_en,size_ar:d.w_ar,price:d.price,cat_en:d.cat_en,cat_ar:d.cat_ar,isNew:true});
+  toast(t("published"));renderShop();renderStore();
+  setTimeout(()=>{curProd="honey";renderStore();go("store")},900);
+}
+
+/* ---------------- QR (demo pattern) ---------------- */
+function qrSVG(size=180,seed=7){
+  const n=25,c=size/n;let s=seed,cells="";
+  const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
+  const finder=(x,y)=>`<rect x="${x*c}" y="${y*c}" width="${7*c}" height="${7*c}" fill="#2B2118"/><rect x="${(x+1)*c}" y="${(y+1)*c}" width="${5*c}" height="${5*c}" fill="#fff"/><rect x="${(x+2)*c}" y="${(y+2)*c}" width="${3*c}" height="${3*c}" fill="#2F5D50"/>`;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const inF=(x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);
+    if(!inF&&rnd()>.52)cells+=`<rect x="${x*c}" y="${y*c}" width="${c+.3}" height="${c+.3}" fill="#2B2118"/>`;
+  }
+  const mid=size/2;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Demo QR code">${cells}${finder(0,0)}${finder(n-7,0)}${finder(0,n-7)}<rect x="${mid-22}" y="${mid-22}" width="44" height="44" rx="10" fill="#fff"/><rect x="${mid-18}" y="${mid-18}" width="36" height="36" rx="8" fill="#2F5D50"/><use href="#i-box" x="${mid-14}" y="${mid-14}" width="28" height="28"/></svg>`;
+}
+
+/* ---------------- My shop ---------------- */
+function renderShop(){
+  document.getElementById("qrHolder").innerHTML=qrSVG(180);
+  document.getElementById("prodCount").textContent=num(producers[0].products.length);
+  const x=document.getElementById("chartX");x.innerHTML=T[lang].w.map((w,i)=>`<span>${w}${T[lang].weekNote[i]?"<br><small style='color:var(--gold)'>"+T[lang].weekNote[i]+"</small>":""}</span>`).join("");
+  if(view==="myshop")drawChart();
+}
+function drawChart(){
+  const max=Math.max(...weekly),ch=document.getElementById("chart");
+  ch.innerHTML=weekly.map((v,i)=>`<div class="b"><span class="val">${num(v)}</span><div class="bar ${i>=4?"last":""}" data-h="${v/max*100}"></div></div>`).join("");
+  requestAnimationFrame(()=>setTimeout(()=>ch.querySelectorAll(".bar").forEach(b=>b.style.height=`calc(${b.dataset.h}% - 22px)`),60));
+}
+function openPoster(){
+  const p=producers[0];
+  modal(`<button class="x" onclick="closeModal()">×</button><h3 style="margin-bottom:14px">${t("poster_h")}</h3>
+   <div class="poster" id="posterPrint">
+     <div><svg width="54" height="54" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#2F5D50"/><use href="#i-box" x="12" y="14" width="40" height="40"/></svg><div style="font-weight:800;color:var(--palm);margin-top:6px">Liwa Box · صندوق ليوا</div></div>
+     <div><h2 class="ar" style="text-align:center;font-size:1.7rem">${p.ar}</h2><div style="font-weight:700;color:var(--clay)">${p.en}</div></div>
+     <div class="qr">${qrSVG(190)}</div>
+     <div><div style="font-weight:800;font-size:1.15rem;color:var(--brown)">${T.ar.poster_scan}</div><div style="font-weight:700;color:var(--clay)">${T.en.poster_scan}</div></div>
+   </div>
+   <button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="window.print()">${t("print")}</button>`);
+}
+
+/* ---------------- Storefront ---------------- */
+function renderStore(){
+  const p=producers.find(x=>x.id===curProd);
+  document.getElementById("prodTabs").innerHTML=producers.map(x=>`<button class="tab ${x.id===curProd?"on":""}" onclick="curProd='${x.id}';renderStore()">${lang==="ar"?x.ar:x.en}</button>`).join("");
+  document.getElementById("storeAvatar").innerHTML=`<svg width="50" height="50"><use href="#${p.icon}"/></svg>`;
+  document.getElementById("storeName").textContent=lang==="ar"?p.ar:p.en;
+  document.getElementById("storePlace").textContent="📍 "+L(p,"place");
+  document.getElementById("storeStory").textContent=L(p,"story");
+  const fb=document.getElementById("followBtn");fb.textContent=followed[p.id]?t("following"):t("follow");fb.className="btn btn-sm follow "+(followed[p.id]?"btn-primary":"btn-ghost");
+  document.getElementById("prodGrid").innerHTML=p.products.map(x=>`
+   <div class="card pcard lift"><div class="img"><svg width="86" height="86"><use href="#${p.icon}"/></svg></div>
+   <div class="body"><span class="chip">${x.isNew?(lang==="ar"?"جديد":"New"):L(x,"cat")}</span><h3>${lang==="ar"?x.ar:x.en}</h3><span class="muted" style="font-weight:600">${L(x,"size")}</span>
+   <div class="meta"><span class="price">${money(x.price)}</span><button class="add ${box[x.id]?"done":""}" aria-label="Add to box" onclick="addToBox('${x.id}',this)">${box[x.id]?"✓":"+"}</button></div></div></div>`).join("");
+  updateCounts();
+}
+function toggleFollow(){followed[curProd]=!followed[curProd];renderStore()}
+function addToBox(id,btn){box[id]=(box[id]||0)+1;btn.textContent="✓";btn.classList.add("done");toast(t("added"));updateCounts();renderBox()}
+function updateCounts(){const n=Object.values(box).reduce((a,b)=>a+b,0);document.querySelectorAll(".boxCount").forEach(e=>e.textContent=num(n))}
+
+/* ---------------- City box ---------------- */
+function renderBox(){
+  document.getElementById("cities").innerHTML=cities.map(c=>`<button class="city ${c.id===city?"on":""}" onclick="city='${c.id}';renderBox()"><b>${lang==="ar"?c.ar:c.en}</b><span>${lang==="ar"?"من ليوا":"from Liwa"} · ${c.km}</span></button>`).join("");
+  const c=cities.find(x=>x.id===city);
+  document.getElementById("cutDate").textContent=fmtDate(c.cut);document.getElementById("delDate").textContent=fmtDate(c.del);
+  const items=allProducts().filter(x=>box[x.id]);
+  const n=items.reduce((a,x)=>a+box[x.id],0);
+  const prodIds=[...new Set(items.map(x=>x.prod.id))];
+  let html="";
+  if(!items.length)html=`<div class="empty" style="min-height:160px"><div><p style="font-weight:600">${t("empty_box")}</p><button class="btn btn-primary btn-sm" style="margin-top:12px" data-go="store">${t("shop_now")}</button></div></div>`;
+  prodIds.forEach(pid=>{const p=producers.find(x=>x.id===pid);html+=`<div class="group-h">${lang==="ar"?p.ar:p.en}</div>`;
+    items.filter(x=>x.prod.id===pid).forEach(x=>{html+=`<div class="line"><svg width="44" height="44"><use href="#${p.icon}"/></svg><div class="t"><b>${lang==="ar"?x.ar:x.en}</b><span class="muted" style="font-size:.88rem">${L(x,"size")} · ${money(x.price)}</span></div><div class="qty"><button onclick="qty('${x.id}',-1)" aria-label="Less">−</button><b>${num(box[x.id])}</b><button onclick="qty('${x.id}',1)" aria-label="More">+</button></div></div>`})});
+  document.getElementById("boxLines").innerHTML=html;
+  // box illustration fill
+  const fill=Math.min(n/8,1);
+  document.getElementById("boxSvg").innerHTML=`<path d="M14 40 60 18l46 22v46L60 106 14 86z" fill="#F3E2C2"/><clipPath id="bc"><path d="M14 40 60 62l46-22v46L60 106 14 86z"/></clipPath><rect clip-path="url(#bc)" x="0" y="${106-66*fill}" width="120" height="${66*fill+2}" fill="#C98A2E" style="transition:all .5s"/><path d="M14 40 60 62l46-22M60 62v44M14 40 60 18l46 22v46L60 106 14 86z" fill="none" stroke="#6B3E26" stroke-width="3" stroke-linejoin="round"/><path d="M14 40 4 26l46-22 10 14" fill="#E8D6B8" stroke="#6B3E26" stroke-width="3" stroke-linejoin="round"/><path d="M106 40l10-14-46-22-10 14" fill="#E8D6B8" stroke="#6B3E26" stroke-width="3" stroke-linejoin="round"/>`;
+  // calc
+  const P=prodIds.length,sep=P*35,shared=items.length?15:0,saved=Math.max(sep-shared,0);
+  document.getElementById("sepLab").textContent=`${num(P)} ${P===1?t("sep1"):t("sep")}`;
+  document.getElementById("sepAmt").textContent=money(sep);
+  document.getElementById("boxAmt").textContent=money(shared);
+  document.getElementById("saveBadge").innerHTML=`<svg width="22" height="22"><use href="#i-check"/></svg> ${t("you_save")} ${money(saved)}`;
+  const sub=items.reduce((a,x)=>a+x.price*box[x.id],0);
+  document.getElementById("subT").textContent=money(sub);document.getElementById("delT").textContent=money(shared);document.getElementById("totT").textContent=money(sub+shared);
+  updateCounts();
+}
+function qty(id,d){box[id]=(box[id]||0)+d;if(box[id]<=0)delete box[id];renderBox();renderStore()}
+function checkout(){
+  if(!Object.keys(box).length){go("store");return}
+  const c=cities.find(x=>x.id===city);
+  modal(`<button class="x" onclick="closeModal()">×</button><div class="cert"><div class="seal"><svg width="54" height="54"><use href="#i-box"/></svg></div><h2 style="font-size:1.5rem">${t("ordered_h")}</h2><p class="muted" style="margin:10px 0 18px">${t("ordered_p")} ${lang==="ar"?c.ar:c.en} · ${fmtDate(c.del)}.</p><button class="btn btn-primary" onclick="closeModal()">${t("ok")}</button></div>`);
+}
+
+/* ---------------- Adopt a palm ---------------- */
+function renderPalm(){
+  document.getElementById("farmGrid").innerHTML=farms.map((f,i)=>`
+   <div class="card farm lift"><div class="top"><span class="tag">${L(f,"tag")}</span><svg width="150" height="150" style="margin-top:20px"><use href="#i-palm"/></svg></div>
+   <h3>${lang==="ar"?f.ar:f.en}</h3>
+   <div class="row"><span>${t("variety")}</span><b>${L(f,"var")}</b></div>
+   <div class="row"><span>${t("bunches")}</span><b>${num(f.left)} / ${num(f.total)}</b></div>
+   <div class="bar-left"><i style="width:${(f.total-f.left)/f.total*100}%"></i></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="price">${money(f.price)} <small>${t("per_bunch")}</small></span><button class="btn btn-gold btn-sm" onclick="adopt(${i})">${t("adopt_one")}</button></div></div>`).join("");
+  const ic=["🌼","🐝","🟢","🟡","🌴"];
+  document.getElementById("timeline").innerHTML=timeline.map((s,i)=>`<div class="tl ${s.done?"done":""}"><div class="dot" style="font-size:1.8rem">${ic[i]}</div><div><b>${lang==="ar"?s.ar:s.en}</b><span>${L(s,"m")}</span></div></div>`).join("");
+}
+function adopt(i){
+  const f=farms[i];chosenOpt=1;
+  const draw=()=>modal(`<button class="x" onclick="closeModal()">×</button><h2 style="font-size:1.5rem">${t("adopt_m_h")}</h2><p class="muted" style="margin:6px 0 12px">${lang==="ar"?f.ar:f.en} · ${L(f,"var")} · ${money(f.price)}</p><p style="font-weight:700">${t("adopt_m_p")}</p>
+   <button class="opt ${chosenOpt===1?"on":""}" onclick="chosenOpt=1;window._draw()"><span style="font-size:1.6rem">🌴</span><span><b>${t("opt1")}</b><br><span class="muted">${t("opt1p")}</span></span></button>
+   <button class="opt ${chosenOpt===2?"on":""}" onclick="chosenOpt=2;window._draw()"><span style="font-size:1.6rem">📦</span><span><b>${t("opt2")}</b><br><span class="muted">${t("opt2p")}</span></span></button>
+   <button class="btn btn-gold" style="width:100%;margin-top:10px" onclick="confirmAdopt(${i})">${t("confirm")}</button>`);
+  window._draw=draw;draw();
+}
+function confirmAdopt(i){
+  const f=farms[i];if(f.left>0)f.left--;renderPalm();
+  modal(`<button class="x" onclick="closeModal()">×</button><div class="cert"><div class="seal"><svg width="60" height="60"><use href="#i-palm"/></svg></div><h2 style="font-size:1.5rem">${t("cert_h")}</h2><p style="font-weight:700;margin-top:8px">${lang==="ar"?f.ar:f.en} · ${L(f,"var")}</p><p class="muted" style="margin:8px 0 18px">${t("cert_p")}</p><button class="btn btn-primary" onclick="closeModal()">${t("ok")}</button></div>`);
+}
+
+/* ---------------- UI helpers ---------------- */
+function modal(html){document.getElementById("modal").innerHTML=html;document.getElementById("modalBg").classList.add("on")}
+function closeModal(){document.getElementById("modalBg").classList.remove("on")}
+let tt;function toast(m){const el=document.getElementById("toast");document.getElementById("toastMsg").textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),2400)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+function renderAll(){
+  renderShop();renderStore();renderBox();renderPalm();
+  if(lastListing)renderListing();else if(!busy)resetVoice();
+  document.querySelectorAll("[data-count]").forEach(el=>el.textContent=num(+el.dataset.count));
+}
+setLang("en");
+go((location.hash||"#home").slice(1)||"home");
+</script>
+</body>
+</html>
